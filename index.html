@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121417">
+  <title>Rithesh K R · Software Developer</title>
+  <meta name="description" content="Rithesh K R, Computer Science and Statistics student in Bengaluru. Desktop apps, full-stack web, and statistics projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rithesh K R · Software Developer">
+  <meta property="og:description" content="Desktop apps, full-stack web, and statistics projects.">
+  <meta property="og:url" content="https://rithesh077.github.io/ME/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181b1f'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='17' font-weight='700' fill='%238fb0d9' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      /* Soft dark palette: no pure black, no pure white, low-saturation accents */
+      --bg: #121417;
+      --bg-raised: #16191d;
+      --surface: #1a1e23;
+      --surface-2: #20252b;
+      --text: #d8d5ce;
+      --text-soft: #b4b1aa;
+      --muted: #8b8d8c;
+      --accent: #8fb0d9;
+      --accent-soft: rgba(143, 176, 217, 0.09);
+      --accent-line: rgba(143, 176, 217, 0.28);
+      --warm: #d2b38d;
+      --warm-soft: rgba(210, 179, 141, 0.09);
+      --warm-line: rgba(210, 179, 141, 0.28);
+      --line: rgba(255, 255, 255, 0.065);
+      --line-strong: rgba(255, 255, 255, 0.11);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --container-max: 1080px;
+      --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(0.97rem, 0.15vw + 0.93rem, 1.04rem);
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: rgba(143, 176, 217, 0.3); color: var(--text); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-line);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      padding: 0.08em 0.35em;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-soft);
+      word-break: break-word;
+    }
+
+    strong { font-weight: 600; color: var(--text); }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.1rem, 4vw, 2rem);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(18, 20, 23, 0.85);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.8rem;
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand:hover { text-decoration: none; color: var(--accent); }
+
+    .nav-toggle {
+      display: none;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-soft);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-link { padding: 0.55rem 0.4rem; }
+    }
+
+    /* Sections */
+    section {
+      padding-block: clamp(3rem, 7vw, 5rem);
+      scroll-margin-top: 4rem;
+    }
+
+    section + section { border-top: 1px solid var(--line); }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin: 0 0 0.6rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-lead {
+      max-width: 62ch;
+      color: var(--muted);
+      margin: 0 0 2rem 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(3rem, 7vw, 5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title span { color: var(--accent); }
+
+    .hero-bio {
+      font-size: clamp(1.02rem, 0.6vw + 0.9rem, 1.12rem);
+      color: var(--text-soft);
+      max-width: 56ch;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-meta span + span::before {
+      content: "·";
+      margin-right: 1.1rem;
+      color: var(--line-strong);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      background: transparent;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+
+    .btn:hover { text-decoration: none; border-color: var(--accent-line); color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--accent);
+    }
+
+    .btn-primary:hover { background: rgba(143, 176, 217, 0.15); }
+
+    /* Highlights panel */
+    .highlights {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    }
+
+    .highlights-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 1rem 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 1.5rem;
+    }
+
+    @media (max-width: 380px) {
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+
+    .stat-num {
+      font-size: clamp(1.4rem, 2vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .stat-label b { font-weight: 500; color: var(--text-soft); }
+
+    /* Index table */
+    .index-table-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-raised);
+    }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .index-table th {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .index-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--text-soft);
+    }
+
+    .index-table tbody tr:last-child td { border-bottom: 0; }
+    .index-table tbody tr { transition: background-color 0.15s; }
+    .index-table tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .index-table .num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .index-jump { font-weight: 600; color: var(--text); }
+    .index-jump:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .index-table thead { display: none; }
+      .index-table, .index-table tbody, .index-table tr, .index-table td {
+        display: block;
+        width: 100%;
+      }
+      .index-table tr {
+        padding: 0.9rem 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .index-table tr:last-child { border-bottom: 0; }
+      .index-table td { padding: 0.15rem 0; border-bottom: 0; }
+      .index-table td.num { display: none; }
+      .index-table td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .index-table td[data-label="Project"]::before { content: none; }
+    }
+
+    /* Filter toolbar */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-pill {
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+
+    .filter-pill:hover { color: var(--text); }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--accent);
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+      max-width: 300px;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-raised);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .search-input::placeholder { color: var(--muted); opacity: 0.8; }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-line);
+      background: var(--surface);
+    }
+
+    .results-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem 0;
+    }
+
+    /* Project cards */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.15rem, 3vw, 1.75rem);
+      scroll-margin-top: 4.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--line-strong); }
+    .project-card.hidden { display: none; }
+
+    .project-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-right: 0.15rem;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+
+    .badge.team { border-color: var(--warm-line); background: var(--warm-soft); color: var(--warm); }
+    .badge.solo { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+
+    .project-title {
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-weight: 700;
+    }
+
+    .project-subtitle {
+      margin: 0.2rem 0 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .project-source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.6rem;
+      margin-top: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .project-source div + div::before {
+      content: "·";
+      margin-right: 0.6rem;
+    }
+
+    .project-overview {
+      margin: 1rem 0 0 0;
+      color: var(--text-soft);
+      max-width: 75ch;
+    }
+
+    /* Collapsible details */
+    .project-details { margin-top: 1rem; }
+
+    .project-details > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent);
+      padding: 0.2rem 0;
+      user-select: none;
+    }
+
+    .project-details > summary::-webkit-details-marker { display: none; }
+
+    .project-details > summary::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(-45deg);
+      transition: transform 0.2s;
+    }
+
+    .project-details[open] > summary::before { transform: rotate(45deg); }
+
+    .project-details .when-open { display: none; }
+    .project-details[open] .when-open { display: inline; }
+    .project-details[open] .when-closed { display: none; }
+
+    .project-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+      gap: clamp(1rem, 3vw, 2rem);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .project-columns { grid-template-columns: 1fr; }
+    }
+
+    .sub-heading {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 0.6rem 0;
+    }
+
+    .sub-block.built .sub-heading { color: var(--accent); }
+
+    .fact-list, .built-list {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .fact-list li, .built-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+    }
+
+    .fact-list li:last-child, .built-list li:last-child { margin-bottom: 0; }
+    .fact-list li::marker, .built-list li::marker { color: var(--muted); }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.1rem;
+    }
+
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .empty-state.visible { display: block; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .skill-card h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-text {
+      color: var(--text-soft);
+      max-width: 50ch;
+      margin: 0.5rem 0 0 0;
+    }
+
+    .contact-items {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .contact-item {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg-raised);
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .contact-value {
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .contact-value.plain { color: var(--text-soft); }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding-block: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .site-footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#about">Rithesh K R</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#index">At a glance</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- About -->
+    <section id="about" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Software developer · CS + Statistics student</p>
+          <h1 class="hero-title">Rithesh <span>K R</span></h1>
+          <p class="hero-bio">
+            I study Computer Science and Statistics at CHRIST University in Bengaluru.
+            Most of what I build is desktop software that works offline, full-stack web apps,
+            and statistics or quant tooling, with some low-level C when I want to understand how
+            something actually works.
+          </p>
+          <div class="hero-meta">
+            <span>Bengaluru, India</span>
+            <span>9 projects</span>
+            <span>6 solo, 3 team</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">See projects</a>
+            <a class="btn" href="https://github.com/Rithesh077" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <aside class="highlights" aria-label="Highlights">
+          <p class="highlights-title">A few numbers I'm proud of</p>
+          <div class="stat-grid">
+            <div>
+              <div class="stat-num">92.9%</div>
+              <div class="stat-label"><b>PDF title accuracy</b> on 56 arXiv papers, up from 62.5% (ThinkStack)</div>
+            </div>
+            <div>
+              <div class="stat-num">19.27×</div>
+              <div class="stat-label"><b>Monte Carlo variance reduction</b> with antithetic + control variates (QuantAnomalies)</div>
+            </div>
+            <div>
+              <div class="stat-num">1,000+</div>
+              <div class="stat-label"><b>tests</b> in ThinkStack: 848 Python, 175 frontend</div>
+            </div>
+            <div>
+              <div class="stat-num">31</div>
+              <div class="stat-label"><b>API endpoints</b> with SQLite triggers and 67 tests (Stride)</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section id="index">
+      <div class="container">
+        <p class="eyebrow">At a glance</p>
+        <h2>All projects</h2>
+        <p class="section-lead">The short version. Click a name to jump to the details.</p>
+
+        <div class="index-table-wrap">
+          <table class="index-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Project</th>
+                <th>Role</th>
+                <th>Stack</th>
+                <th>What I worked on</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">01</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-01">ThinkStack (ScholarLens)</a></td>
+                <td data-label="Role">Team of 3</td>
+                <td data-label="Stack">Tauri 2, Rust, FastAPI, React 19, llama.cpp, Tectonic</td>
+                <td data-label="Focus">LaTeX editor and citations, PDF metadata extraction, model routing, CI/CD and packaging</td>
+              </tr>
+              <tr>
+                <td class="num">02</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-02">QuantAnomalies</a></td>
+                <td data-label="Role">Team of 3</td>
+                <td data-label="Stack">FastAPI, SciPy, Statsmodels, React 19, Recharts</td>
+                <td data-label="Focus">Option pricing, live option chains and IV, stochastic simulation, decision engine</td>
+              </tr>
+              <tr>
+                <td class="num">03</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-03">Stride</a></td>
+                <td data-label="Role">Solo</td>
+                <td data-label="Stack">React 19, Vite, FastAPI, SQLite, Pytest</td>
+                <td data-label="Focus">SQLite schema and triggers, 31-route API, task queue, Flet PWA and migration</td>
+              </tr>
+              <tr>
+                <td class="num">04</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-04">VL ProLab</a></td>
+                <td data-label="Role">Team of 3</td>
+                <td data-label="Stack">Next.js 16, React 19, Prisma, MySQL, MUI 7, Tailwind</td>
+                <td data-label="Focus">Unit creation, drag-and-drop uploads, file naming, toast system, docs</td>
+              </tr>
+              <tr>
+                <td class="num">05</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-05">Statistics &amp; Econometrics</a></td>
+                <td data-label="Role">Solo</td>
+                <td data-label="Stack">R, Shiny, forecast, tidytext, Python, Statsmodels</td>
+                <td data-label="Focus">Shiny app, Ridge/Lasso from scratch, UNDP HDR25 pipeline, 18 labs</td>
+              </tr>
+              <tr>
+                <td class="num">06</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-06">groundwork</a></td>
+                <td data-label="Role">Solo</td>
+                <td data-label="Stack">C, C++, Python, HTML/JS, MediaPipe, ONNX Runtime Web</td>
+                <td data-label="Focus">Data structures in C, browser ML benchmark, 23 interactive explainers</td>
+              </tr>
+              <tr>
+                <td class="num">07</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-07">Java CLI Record Manager</a></td>
+                <td data-label="Role">Solo</td>
+                <td data-label="Stack">Java (standard library only)</td>
+                <td data-label="Focus">OOP record model, password checks, hand-written CSV parser</td>
+              </tr>
+              <tr>
+                <td class="num">08</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-08">GitHub Trending ETL</a></td>
+                <td data-label="Role">Solo</td>
+                <td data-label="Stack">Python, Requests, Pandas, SQLite</td>
+                <td data-label="Focus">GitHub Search API extractor and deduplicating SQLite loader</td>
+              </tr>
+              <tr>
+                <td class="num">09</td>
+                <td data-label="Project"><a class="index-jump" href="#proj-09">UX/UI Job Market Analysis</a></td>
+                <td data-label="Role">Solo</td>
+                <td data-label="Stack">Python, Pandas, Power BI, HTML/CSS</td>
+                <td data-label="Focus">Cleaning a 1.62 GB Kaggle dataset, Power BI dashboard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <p class="eyebrow">Projects</p>
+        <h2>What I've built</h2>
+        <p class="section-lead">
+          Each card has a short summary. Open "Details" for the context and the specific parts I wrote.
+        </p>
+
+        <div class="filter-toolbar" role="region" aria-label="Filter projects">
+          <div class="filter-pills">
+            <button class="filter-pill active" type="button" data-filter="all">All</button>
+            <button class="filter-pill" type="button" data-filter="ai-systems">AI &amp; systems</button>
+            <button class="filter-pill" type="button" data-filter="fullstack">Full-stack</button>
+            <button class="filter-pill" type="button" data-filter="data-quant">Data &amp; quant</button>
+            <button class="filter-pill" type="button" data-filter="foundations">Foundations</button>
+          </div>
+          <div class="search-box">
+            <label for="project-search" class="sr-only">Search projects</label>
+            <input id="project-search" class="search-input" type="search" placeholder="Search, e.g. Rust, SQLite, GARCH">
+          </div>
+        </div>
+
+        <p class="results-status" id="results-status" aria-live="polite">Showing 9 of 9 projects</p>
+
+        <div class="projects-list">
+
+          <!-- 01 ThinkStack -->
+          <article class="project-card" id="proj-01" data-category="ai-systems fullstack">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">01</span>
+                  <span class="badge team">Team of 3</span>
+                  <span class="badge">5th sem CS mini project</span>
+                </div>
+                <h3 class="project-title">ThinkStack (ScholarLens)</h3>
+                <p class="project-subtitle">An offline research workspace: paper library, semantic search, LitGraph, and LaTeX writing in one desktop app</p>
+              </div>
+              <div class="project-source">
+                <div>ScholarLens</div>
+                <div>157 commits (275 with merges)</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              A desktop app for Linux, macOS and Windows that runs everything locally: GGUF models through
+              <code>llama.cpp</code>, sentence-transformer embeddings, an Argon2id + AES-256-GCM encrypted vault,
+              and Tectonic for LaTeX. The backend only listens on <code>127.0.0.1</code>, and nothing goes over the
+              network unless you ask for it. The flow is <strong>Library → LitGraph → Scribe</strong>, with
+              <strong>Bench</strong> for managing models.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">Context</h4>
+                  <ul class="fact-list">
+                    <li>A Tauri 2 (Rust) shell runs a PyInstaller-bundled FastAPI backend and a React 19 + Vite frontend, with 44 API routes.</li>
+                    <li>848 Python tests and 175 frontend tests, a <code>preflight.sh</code> check, CI on three operating systems, and a script that installs the real packaged builds and tests them end to end.</li>
+                    <li>Aditya Mehta built the RAG, search, LitGraph, analysis and gap-finder backend and the first <em>Paper &amp; Ink</em> UI. Jitvan Chadha built the Library screen and overview panels. I took Scribe, metadata extraction, hardware detection and model routing, packaging, CI/CD, and the UI migration.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Scribe, the LaTeX workspace.</strong> A compiler wrapper around Tectonic/pdflatex that adds missing packages and fails gracefully, file handling that resolves symlinks before checking paths stay inside the project, a pure-Python index generator so <code>makeindex</code> isn't needed, and the editor and file-tree UI. I removed the KaTeX preview, which kept drifting from the real output, and show the compiled PDF instead.</li>
+                    <li><strong>Citations.</strong> Typing <code>cite</code> opens a dropdown that inserts <code>\cite{key}</code> and writes the entry to <code>references.bib</code>. I also fixed a bug where author lists got split on commas and broke BibTeX names, and added author/year editing in the Library.</li>
+                    <li><strong>PDF metadata extraction.</strong> Rewrote the extractor to group glyphs into rows and work out the structure of the title and author block (baselines, font changes mid-word, accent ordering, repeated affiliation lines). On 56 arXiv papers from 15 categories, title accuracy went from <strong>62.5%</strong> to <strong>92.9%</strong>, and author lists came out exactly right on <strong>85.7%</strong>.</li>
+                    <li><strong>Hardware detection and model management.</strong> Moved all hardware logic into one module (Rust detects, Python decides). That fixed context overflows during summarisation and GPU detection on Apple Silicon, and checking GPU offload now takes 0.18s instead of 0.82s through torch. Built the model manager: registry, router, manifest, reconciliation, Hugging Face downloads, matching models by family and size across Ollama and LM Studio, and flags that protect models the user assigned by hand.</li>
+                    <li><strong>Packaging and releases.</strong> Wrote the backend lifecycle in <code>lib.rs</code>, fixed PyInstaller bundling for <code>llama_cpp</code> and <code>sentence_transformers</code>, merged 10 CI workflows into 6 driven by one <code>release.config.json</code>, and wrote <code>ship.sh</code>, <code>rollback.sh</code> and the cross-OS bundle checker.</li>
+                    <li><strong>UI.</strong> Replaced 12 one-off font sizes with a 6-step fluid type scale, built the collapsible sidebar, and moved the app to the <em>Paper &amp; Ink</em> frontend while checking that all 44 routes still matched. Also wrote the fine-tuning data collector and the landing page.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">Tauri 2</span>
+              <span class="stack-tag">Rust</span>
+              <span class="stack-tag">Python 3.12</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">React 19</span>
+              <span class="stack-tag">Vite</span>
+              <span class="stack-tag">llama.cpp</span>
+              <span class="stack-tag">sentence-transformers</span>
+              <span class="stack-tag">PyMuPDF</span>
+              <span class="stack-tag">Tectonic</span>
+              <span class="stack-tag">PyInstaller</span>
+              <span class="stack-tag">GitHub Actions</span>
+            </div>
+          </article>
+
+          <!-- 02 QuantAnomalies -->
+          <article class="project-card" id="proj-02" data-category="data-quant fullstack">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">02</span>
+                  <span class="badge team">Team of 3</span>
+                  <span class="badge">5th sem Statistics project</span>
+                </div>
+                <h3 class="project-title">QuantAnomalies</h3>
+                <p class="project-subtitle">A quant finance dashboard covering macro lag, GARCH, forex pairs, options, SDEs, and a rule-based decision layer</p>
+              </div>
+              <div class="project-source">
+                <div>stats_project_26</div>
+                <div>incl. a 7,180-line PR</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              An 8-tab dashboard with 38 endpoints that looks for market anomalies across equities, indices,
+              commodities and 45 forex pairs. The models feed each other: GARCH forecasts go into option implied
+              volatility and Heston parameters, pair spreads set Ornstein-Uhlenbeck half-lives, and the variance risk
+              premium feeds a decision layer built on 13 detectors.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">Context</h4>
+                  <ul class="fact-list">
+                    <li>Five parts: macro lag regression, GARCH(1,1) volatility, forex pair cointegration, option pricing, and stochastic simulation.</li>
+                    <li>Sanity checks run on every request: put-call parity error <code>0.0</code>, analytical vs finite-difference Greeks within <code>4.6e-7</code>, Heston with vol-of-vol near zero matches Black-Scholes delta to <code>3e-6</code>, and an American call with no dividends has zero early-exercise premium.</li>
+                    <li>Monte Carlo variance reduction: antithetic <code>1.97×</code>, control variate <code>5.01×</code>, both together <strong>19.27×</strong>.</li>
+                    <li>Aditya Mehta built the base Macro/GARCH/Pairs dashboard and the first LLM wiring, and Jitvan presented the Macro and engine parts. I built option pricing, live market options, stochastic processes, the decision engine, and their frontend tabs.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Option pricing</strong> (<code>advanced_options.py</code>). Black-Scholes-Merton, Garman-Kohlhagen for FX, Black-76, Bachelier, CRR binomial trees (European and American), Merton jump-diffusion, Heston, Longstaff-Schwartz Monte Carlo for American options, and IV smile calibration, with the checks above running live.</li>
+                    <li><strong>Live option chains</strong> (<code>market_options.py</code>). Fixed a dividend-yield unit mix-up that was producing implied vols around 900%. Built term-structure sampling at roughly 30/60/90/180 days (at least 7 days to expiry, 0.75–1.25 moneyness, spread filters, about 100 clean quotes), and lined up the 30-day variance risk premium with real listed expiries.</li>
+                    <li><strong>Stochastic simulation</strong> (<code>stochastic.py</code>). Wiener, GBM, Ornstein-Uhlenbeck and CIR generators, Euler-Maruyama vs Milstein vs exact convergence studies, and variance-reduction benchmarks. Also fixed <code>get_full_spread()</code> so the OU half-life uses the full daily series instead of downsampled chart data.</li>
+                    <li><strong>Decision engine</strong> (<code>decision.py</code>). Combines 13 detectors with reliability weights, discounts detectors from the same family, demotes conflicting signals, and scores conviction as <code>agreement × strength</code>. That last part fixed a bug where a single sparse signal could max out conviction. The LLM only explains the result; it never makes the call.</li>
+                    <li><strong>Frontend and docs.</strong> The options page with Market and Theory modes, the stochastic models page, parameter controls, the Decision panel, documentation with a known-limitations section, and startup scripts.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">Pandas / NumPy</span>
+              <span class="stack-tag">SciPy</span>
+              <span class="stack-tag">Statsmodels</span>
+              <span class="stack-tag">ARCH</span>
+              <span class="stack-tag">yfinance</span>
+              <span class="stack-tag">React 19</span>
+              <span class="stack-tag">Vite</span>
+              <span class="stack-tag">Recharts</span>
+            </div>
+          </article>
+
+          <!-- 03 Stride -->
+          <article class="project-card" id="proj-03" data-category="fullstack">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">03</span>
+                  <span class="badge solo">Solo</span>
+                  <span class="badge">61 commits · 27 ADRs</span>
+                </div>
+                <h3 class="project-title">Stride</h3>
+                <p class="project-subtitle">An offline-first planner for goals, tasks and subtasks, with a priority queue for days when starting is the hard part</p>
+              </div>
+              <div class="project-source">
+                <div>personal_app</div>
+                <div>Jul 2025 – Aug 2026</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              A private, single-user productivity app I built to take the friction out of daily planning.
+              It started as a Flask/CLI prototype, became a Flet PWA on GitHub Pages, and is now React 19 + FastAPI + SQLite,
+              set up so it can later be wrapped in Tauri v2 with an encrypted Rust vault.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">Context</h4>
+                  <ul class="fact-list">
+                    <li><strong>Database:</strong> 6 SQLite tables (WAL mode, foreign keys on) and 4 triggers that keep goal, task and subtask completion in sync.</li>
+                    <li><strong>API:</strong> 31 FastAPI endpoints: goals/tasks/subtasks (17), task list (8), tags (3), analytics (2), health (1).</li>
+                    <li><strong>Tests:</strong> 67 pytest tests (19 goal, 7 math, 9 task-item, 32 time utilities) on the original Python models.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Schema and triggers.</strong> Four triggers (<code>auto_complete_task</code>, <code>auto_complete_goal</code>, <code>uncomplete_task_on_subtask</code>, <code>uncomplete_goal_on_task</code>) so completion updates both up and down the tree inside SQLite itself.</li>
+                    <li><strong>API and task queue.</strong> All 31 endpoints: goals with 24-hour deadlines, nested tasks and subtasks, and a prioritised task list with six default tags (<code>learning</code>, <code>bug</code>, <code>admin</code>, <code>creative</code>, <code>health</code>, <code>urgent</code>) plus analytics.</li>
+                    <li><strong>React UI.</strong> Planner, Task List and Analytics pages, inline-editable goal cards, a 3-step goal wizard, stat cards, a small <code>useApi</code> hook, and CSS design tokens.</li>
+                    <li><strong>Flet PWA and migration.</strong> The earlier Flet version (about 2,900 lines) with GitHub Pages deploys. Tracked down a read-modify-write race in <code>SharedPreferences</code> and fixed it with an <code>asyncio.Lock</code>. Wrote <code>migrate_data.py</code> to move Flet JSON exports into SQLite.</li>
+                    <li><strong>Decisions written down.</strong> 27 ADRs plus <code>VISION.md</code> and <code>ROADMAP.md</code>, so every change of direction has a reason on record.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">Python 3.11+</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">Pydantic</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">React 19</span>
+              <span class="stack-tag">React Router 7</span>
+              <span class="stack-tag">Vite</span>
+              <span class="stack-tag">Flet</span>
+              <span class="stack-tag">Pytest</span>
+            </div>
+          </article>
+
+          <!-- 04 VL ProLab -->
+          <article class="project-card" id="proj-04" data-category="fullstack">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">04</span>
+                  <span class="badge team">Team of 3</span>
+                  <span class="badge">Used at the university</span>
+                </div>
+                <h3 class="project-title">VL ProLab</h3>
+                <p class="project-subtitle">A production tracker for lecture videos, shared by admins, teachers and video editors</p>
+              </div>
+              <div class="project-source">
+                <div>LMS_nxt</div>
+                <div>61 of 195 commits</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              A Next.js + MySQL + Prisma portal that tracks university lecture videos through eight stages
+              (<code>Planned → Scripted → Editing → Post_Editing → ReadyForVideoPrep → Under_Review → Approved → Published</code>),
+              with HttpOnly cookie auth, bcrypt password hashing, and per-role permissions.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">Context</h4>
+                  <ul class="fact-list">
+                    <li>270+ files and 11 Prisma models (<code>School</code>, <code>Program</code>, <code>Role</code>, <code>User</code>, <code>Course</code>, <code>CourseSection</code>, <code>UnitMaterial</code>, <code>ContentItem</code>, <code>Contentscript</code>, <code>UserCourseAssignment</code>, <code>CourseSemester</code>).</li>
+                    <li>Suraj Das set up the repo and Aditya Mehta wrote most of the Prisma, API and UI work (122 commits). I worked on the teacher and editor workflows, UX polish, docs, and merging releases. After handover, Clint Augustine took over with the v1.1.1 patches.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Unit creation.</strong> The <code>/api/teacher/create-unit</code> endpoint (form parsing, automatic ordering, <code>UNIT--XX</code> codes), the create page, the database helper, and the first SQL schema and reference docs.</li>
+                    <li><strong>Uploads and file names.</strong> Drag-and-drop uploads with <code>react-dropzone</code> in the script and topic dialogs, one consistent download name format (<code>U{unit}V{topic} - Topic - Teacher</code>) for materials and scripts, and fixes for renaming units and topics and for editor video links.</li>
+                    <li><strong>Toasts and UI cleanup.</strong> A shared toast system with Framer Motion and MUI that replaced blocking <code>alert()</code> popups on the admin and teacher pages. Also evened out dashboard card sizes, added the metrics entry for admins, and removed unused search boxes from the navbar.</li>
+                    <li><strong>Editor and admin views.</strong> Added canonical names, display names, serial numbers and course titles to the editor dashboard, and updated the admin school/course pages and the credits page.</li>
+                    <li><strong>Cleanup and docs.</strong> Removed 35+ old debug and dump files (about 4,000 lines), wrote the six-part <code>docs/</code> folder (README, tech stack, deployment, workflow, API, features), and coordinated merges into the production branch.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">Next.js 16</span>
+              <span class="stack-tag">React 19</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">Prisma 6</span>
+              <span class="stack-tag">MUI 7</span>
+              <span class="stack-tag">Tailwind CSS 4</span>
+              <span class="stack-tag">Framer Motion</span>
+              <span class="stack-tag">Recharts</span>
+              <span class="stack-tag">react-dropzone</span>
+              <span class="stack-tag">bcryptjs</span>
+            </div>
+          </article>
+
+          <!-- 05 Statistics -->
+          <article class="project-card" id="proj-05" data-category="data-quant">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">05</span>
+                  <span class="badge solo">Solo</span>
+                  <span class="badge">99 commits</span>
+                </div>
+                <h3 class="project-title">Statistics &amp; Econometrics</h3>
+                <p class="project-subtitle">An R Shiny dashboard, Ridge and Lasso from scratch, a UNDP HDR25 econometrics pipeline, and regression and time-series labs</p>
+              </div>
+              <div class="project-source">
+                <div>statistics_projects</div>
+                <div>May 2025 – Aug 2026</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              My statistics coursework and side projects in one repo: an interactive R Shiny app, regularised
+              regression written from scratch, a Python pipeline that produces an econometrics report on UNDP
+              Human Development data, and 18 regression and time-series labs.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">What's in it</h4>
+                  <ul class="fact-list">
+                    <li><strong><code>R/</code>:</strong> one Shiny dashboard plus 8 analysis scripts.</li>
+                    <li><strong>Case study:</strong> a 7-step Python econometrics pipeline on the UNDP HDR25 dataset that writes PDF and HTML reports.</li>
+                    <li><strong>Labs:</strong> 10 linear regression labs, 8 time-series labs, and a small Python predictor.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Shiny dashboard and scripts.</strong> One app that runs <code>auto.arima</code> 4-week retail demand forecasts, <code>tidytext</code>/<code>afinn</code> review sentiment, sales correlations, PCA on <code>iris</code> with RMarkdown export, CLT/LLN simulations across 6 distributions, estimation plots, and parametric and non-parametric tests (Shapiro-Wilk, Levene, t-test, Wilcoxon).</li>
+                    <li><strong>Ridge and Lasso from scratch.</strong> Closed-form Ridge <code>(XᵀX + λI)⁻¹Xᵀy</code> and coordinate-descent Lasso with soft-thresholding over 60 log-spaced lambdas, with train/validation/test splits, coefficient-path plots and metrics.</li>
+                    <li><strong>UNDP HDR25 pipeline.</strong> Models <code>life_expectancy</code> with best-subset OLS (expected schooling, mean schooling, log GNI), runs VIF, Breusch-Pagan, White, Ljung-Box, Shapiro-Wilk, Jarque-Bera and LOWESS checks, and exports styled PDF and HTML reports.</li>
+                    <li><strong>Labs.</strong> 10 regression scripts (OLS, ANOVA, forward/backward selection on <code>Boston</code>, Durbin-Watson and VIF on <code>longley</code>) and 8 time-series scripts (decomposition, stationarity, Yule-Walker AR, AIC/BIC/MASE comparisons, ARMA forecasts of US CPI).</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">R</span>
+              <span class="stack-tag">Shiny</span>
+              <span class="stack-tag">forecast</span>
+              <span class="stack-tag">tidytext</span>
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Statsmodels</span>
+              <span class="stack-tag">SciPy</span>
+              <span class="stack-tag">Pandas / NumPy</span>
+              <span class="stack-tag">fpdf2</span>
+            </div>
+          </article>
+
+          <!-- 06 groundwork -->
+          <article class="project-card" id="proj-06" data-category="ai-systems foundations">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">06</span>
+                  <span class="badge solo">Solo</span>
+                  <span class="badge">45 commits</span>
+                </div>
+                <h3 class="project-title">groundwork</h3>
+                <p class="project-subtitle">Data structures and systems experiments in C, a browser ML benchmark, and 23 interactive CS explainers</p>
+              </div>
+              <div class="project-source">
+                <div>dumpster</div>
+                <div>Oct 2025 – Jul 2026</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              Where I build things from first principles: data structures and small tools in C, C++ and Python,
+              a comparison of in-browser ML runtimes, and dependency-free HTML/JS explainers for how frontends and
+              databases work under the hood.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">What's in it</h4>
+                  <ul class="fact-list">
+                    <li><strong>From scratch:</strong> pointers, dynamic arrays, linked lists, stacks, a lexer, an HTML tag renderer, a byte converter, allocator experiments, an RNA translator.</li>
+                    <li><strong>Algorithms and stats:</strong> menu-driven C algorithm programs and linked-list statistics calculators.</li>
+                    <li><strong>Edge AI and visualizers:</strong> browser ML A/B harnesses and 23 standalone interactive guides.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>C experiments.</strong> Dynamic arrays, linked lists, array and linked stacks, a lexer, an HTML tag renderer, <code>repcon</code> (converts bytes between text, hex, decimal and binary), a toy <code>malloc</code> and OOP-in-C string studies, and an RNA codon-to-amino-acid translator.</li>
+                    <li><strong>Algorithms.</strong> Binary search with divide and conquer, union-find (simple, by rank, with path compression), Graham scan, a circular queue, and a dynamic statistics calculator.</li>
+                    <li><strong>Browser ML benchmark.</strong> A/B harnesses comparing <strong>MediaPipe Tasks Vision</strong> (BlazeFace, EfficientNet-Lite0) with <strong>ONNX Runtime Web</strong> (MobileNetV2, RFB-320), plus a profiling runbook using <code>pidstat</code>, <code>powerstat</code> and GPU telemetry.</li>
+                    <li><strong>23 interactive explainers.</strong> 16 on frontend architecture and runtimes (from the DOM pipeline to runtime complexity) and 7 on database internals (MVCC, indexing, Postgres vs MySQL).</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">C</span>
+              <span class="stack-tag">C++</span>
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Make</span>
+              <span class="stack-tag">HTML / CSS / JS</span>
+              <span class="stack-tag">MediaPipe</span>
+              <span class="stack-tag">ONNX Runtime Web</span>
+            </div>
+          </article>
+
+          <!-- 07 Java -->
+          <article class="project-card" id="proj-07" data-category="foundations">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">07</span>
+                  <span class="badge solo">Solo</span>
+                  <span class="badge">36 commits · 17 PRs</span>
+                </div>
+                <h3 class="project-title">Java CLI Record Manager</h3>
+                <p class="project-subtitle">A command-line record manager in plain Java with passwords, text stats, and its own CSV parser</p>
+              </div>
+              <div class="project-source">
+                <div>Data_Manager</div>
+                <div>Aug – Sep 2025</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              A CRUD app built only with the Java standard library, to practise interfaces, polymorphism,
+              input validation, keeping the UI separate from the logic, and saving data safely to CSV.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">Structure</h4>
+                  <ul class="fact-list">
+                    <li><strong>Model:</strong> a <code>Record</code> interface with <code>SimpleRecord</code> and <code>AnalyzedTextRecord</code>.</li>
+                    <li><strong>Storage and UI:</strong> <code>RecordManager</code> (in memory, saved to <code>records.csv</code>), <code>ConsoleUI</code>, and the app entry point.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Record types.</strong> <code>SimpleRecord</code> requires non-empty details and a password of 8+ characters with mixed case, a digit and a symbol. <code>AnalyzedTextRecord</code> counts words, characters and vowels whenever it's created or updated.</li>
+                    <li><strong>Manager and CSV parser.</strong> Rejects duplicate IDs, handles CRUD, asks for the password before updates, and uses a small state-machine CSV parser that copes with quoted commas and newlines, no libraries.</li>
+                    <li><strong>Separate UI.</strong> Moved all input and output into a 7-option menu class, kept apart from <code>main()</code>, over 17 small PRs.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">Java 11+</span>
+              <span class="stack-tag">java.nio.file</span>
+              <span class="stack-tag">OOP</span>
+              <span class="stack-tag">CSV</span>
+            </div>
+          </article>
+
+          <!-- 08 ETL -->
+          <article class="project-card" id="proj-08" data-category="data-quant foundations">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">08</span>
+                  <span class="badge solo">Solo</span>
+                  <span class="badge">11 commits</span>
+                </div>
+                <h3 class="project-title">GitHub Trending ETL</h3>
+                <p class="project-subtitle">Pulls repositories from the GitHub Search API into a DataFrame and saves them to SQLite</p>
+              </div>
+              <div class="project-source">
+                <div>DataEngineeringProjects</div>
+                <div>Jul – Sep 2025</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              A small data engineering project: fetch live repository data from GitHub's Search API, flatten
+              the nested JSON into tables, and store it in SQLite without duplicates.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">Parts</h4>
+                  <ul class="fact-list">
+                    <li><strong>Extractor:</strong> an interactive CLI that queries the GitHub search endpoint with your own search terms and columns.</li>
+                    <li><strong>Loader:</strong> saves trending Python repos into <code>trending_repos.db</code>.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Interactive extractor.</strong> Turned a fixed CSV script into a CLI that takes any search query and lets you pick fields (for example <code>owner</code> → <code>owner.login</code>, <code>stars</code> → <code>stargazers_count</code>) into a pandas DataFrame.</li>
+                    <li><strong>SQLite loader.</strong> A <code>repos</code> table with a unique URL, <code>INSERT OR IGNORE</code> so re-runs don't duplicate rows, and a <code>fetched_at</code> timestamp.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Requests</span>
+              <span class="stack-tag">Pandas</span>
+              <span class="stack-tag">NumPy</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">GitHub API</span>
+            </div>
+          </article>
+
+          <!-- 09 Job market -->
+          <article class="project-card" id="proj-09" data-category="data-quant">
+            <div class="project-top">
+              <div>
+                <div class="project-tags">
+                  <span class="project-num">09</span>
+                  <span class="badge solo">Solo</span>
+                  <span class="badge">Hosted on Netlify</span>
+                </div>
+                <h3 class="project-title">UX/UI Job Market Analysis</h3>
+                <p class="project-subtitle">Cleaning a 1.62 GB Kaggle dataset and presenting it in a Power BI dashboard</p>
+              </div>
+              <div class="project-source">
+                <div>Live-Data-Analytics-App</div>
+                <div>Aug – Oct 2025</div>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              Took a 1.62 GB raw job postings dataset, cut it down to clean data on UX/UI designer roles,
+              and built a Power BI report around it, embedded in a simple web page.
+            </p>
+
+            <details class="project-details">
+              <summary><span class="when-closed">Details</span><span class="when-open">Hide details</span></summary>
+              <div class="project-columns">
+                <div class="sub-block">
+                  <h4 class="sub-heading">Parts</h4>
+                  <ul class="fact-list">
+                    <li><strong>Cleaning script:</strong> pandas and regex to pull experience and salary figures out of the raw postings.</li>
+                    <li><strong>Dashboard:</strong> a Power BI report embedded in a responsive HTML/CSS page on Netlify.</li>
+                  </ul>
+                </div>
+                <div class="sub-block built">
+                  <h4 class="sub-heading">What I built</h4>
+                  <ol class="built-list">
+                    <li><strong>Cleaning pipeline.</strong> Normalised headers, extracted minimum experience with regex, wrote a parser that turns salary strings like <code>$60K-$80K</code> into numbers, filtered to UX/UI designer roles, and exported the result with error handling along the way.</li>
+                    <li><strong>Report and page.</strong> Built the Power BI model and embedded it in a responsive page deployed on Netlify.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+
+            <div class="stack-row">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Pandas</span>
+              <span class="stack-tag">NumPy</span>
+              <span class="stack-tag">Regex</span>
+              <span class="stack-tag">Power BI</span>
+              <span class="stack-tag">HTML / CSS</span>
+              <span class="stack-tag">Netlify</span>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          Nothing matches that. Try another word or pick <strong>All</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <p class="eyebrow">Skills</p>
+        <h2>Tools I work with</h2>
+        <p class="section-lead">Everything here shows up in at least one of the projects above.</p>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <p>Python, C, C++, Java, JavaScript, Rust, R, SQL</p>
+          </article>
+          <article class="skill-card">
+            <h3>Backend &amp; databases</h3>
+            <p>FastAPI, Next.js, Prisma, MySQL, SQLite, Pydantic, cookie/bcrypt auth</p>
+          </article>
+          <article class="skill-card">
+            <h3>Frontend &amp; visualisation</h3>
+            <p>React, Vite, Tailwind CSS, MUI, Recharts, R Shiny, Flet, Power BI</p>
+          </article>
+          <article class="skill-card">
+            <h3>Local AI &amp; desktop</h3>
+            <p>Tauri 2, llama.cpp, sentence-transformers, PyMuPDF, Tectonic, PyInstaller, MediaPipe, ONNX Runtime Web</p>
+          </article>
+          <article class="skill-card">
+            <h3>Statistics &amp; quant</h3>
+            <p>NumPy, Pandas, SciPy, Statsmodels, GARCH, Black-Scholes, Heston, binomial trees, Monte Carlo, Ridge/Lasso, ARIMA</p>
+          </article>
+          <article class="skill-card">
+            <h3>Testing &amp; DevOps</h3>
+            <p>Pytest, Vitest, GitHub Actions, ShellCheck, Ruff, Argon2id, AES-256-GCM</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Get in touch</h2>
+          <p class="contact-text">
+            I'm looking for roles in software engineering, backend systems, and data or quant tooling.
+            Email is the best way to reach me.
+          </p>
+        </div>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a class="contact-value" href="mailto:rithesh.kr@bsccsh.christuniversity.in">rithesh.kr@bsccsh.christuniversity.in</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">GitHub</span>
+            <a class="contact-value" href="https://github.com/Rithesh077" target="_blank" rel="noopener noreferrer">github.com/Rithesh077</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Rithesh K R</span>
+      <a href="#about">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById("nav-toggle");
+      var navLinks = document.getElementById("nav-links");
+      if (navToggle && navLinks) {
+        navToggle.addEventListener("click", function () {
+          var isOpen = navLinks.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      var pills = Array.from(document.querySelectorAll(".filter-pill"));
+      var searchInput = document.getElementById("project-search");
+      var cards = Array.from(document.querySelectorAll(".project-card"));
+      var statusEl = document.getElementById("results-status");
+      var emptyEl = document.getElementById("empty-state");
+      var activeFilter = "all";
+
+      function applyFilters() {
+        var query = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var categories = (card.getAttribute("data-category") || "").split(/\s+/);
+          var inCategory = activeFilter === "all" || categories.indexOf(activeFilter) !== -1;
+          var details = card.querySelector(".project-details");
+          var headerText = card.textContent.toLowerCase().replace(details ? details.textContent.toLowerCase() : "", "");
+          var matchesHeader = !query || headerText.indexOf(query) !== -1;
+          var matchesDetails = !!query && !!details && details.textContent.toLowerCase().indexOf(query) !== -1;
+          var show = inCategory && (matchesHeader || matchesDetails);
+
+          card.classList.toggle("hidden", !show);
+          if (show) visible++;
+
+          // If the only match is inside the collapsed details, open them so the match is visible.
+          if (details) {
+            if (show && matchesDetails && !matchesHeader && !details.open) {
+              details.open = true;
+              details.dataset.autoOpened = "1";
+            } else if (!query && details.dataset.autoOpened) {
+              details.open = false;
+              delete details.dataset.autoOpened;
+            }
+          }
+        });
+
+        statusEl.textContent = "Showing " + visible + " of " + cards.length + " projects";
+        emptyEl.classList.toggle("visible", visible === 0);
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          activeFilter = pill.getAttribute("data-filter") || "all";
+          pills.forEach(function (p) { p.classList.toggle("active", p === pill); });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+    })();
+  </script>
+</body>
+
+</html>
