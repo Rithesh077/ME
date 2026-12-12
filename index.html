@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121417">
@@ -479,8 +480,32 @@
     .project-card.hidden { display: none; }
 
     .project-top {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      gap: 1rem 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .project-top { grid-template-columns: 1fr; }
+      .project-top .motif { order: -1; height: 96px; }
+    }
+
+    /* Small animated illustration for each project, drawn on canvas */
+    .motif {
+      position: relative;
+      height: 120px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .motif canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
 
     .project-tags {
@@ -520,19 +545,32 @@
       font-size: 0.95rem;
     }
 
-    .project-source {
+    .project-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0 0.6rem;
-      margin-top: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+      gap: 0.2rem 0.6rem;
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .project-source div + div::before {
+    .project-links > * + *::before {
       content: "·";
       margin-right: 0.6rem;
+      color: var(--muted);
+    }
+
+    /* Gentle fade-up as cards scroll into view (only when JS runs and motion is allowed) */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .project-card {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s;
+      }
+      .js .project-card.in-view {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     .project-overview {
@@ -777,7 +815,7 @@
         </div>
 
         <aside class="highlights" aria-label="Highlights">
-          <p class="highlights-title">A few numbers I'm proud of</p>
+          <p class="highlights-title">Highlights</p>
           <div class="stat-grid">
             <div>
               <div class="stat-num">92.9%</div>
@@ -792,8 +830,8 @@
               <div class="stat-label"><b>tests</b> in ThinkStack: 848 Python, 175 frontend</div>
             </div>
             <div>
-              <div class="stat-num">31</div>
-              <div class="stat-label"><b>API endpoints</b> with SQLite triggers and 67 tests (Stride)</div>
+              <div class="stat-num">3,073</div>
+              <div class="stat-label"><b>lecture topics published</b> through a portal used by 160 staff (VL ProLab)</div>
             </div>
           </div>
         </aside>
@@ -821,7 +859,7 @@
             <tbody>
               <tr>
                 <td class="num">01</td>
-                <td data-label="Project"><a class="index-jump" href="#proj-01">ThinkStack (ScholarLens)</a></td>
+                <td data-label="Project"><a class="index-jump" href="#proj-01">ThinkStack</a></td>
                 <td data-label="Role">Team of 3</td>
                 <td data-label="Stack">Tauri 2, Rust, FastAPI, React 19, llama.cpp, Tectonic</td>
                 <td data-label="Focus">LaTeX editor and citations, PDF metadata extraction, model routing, CI/CD and packaging</td>
@@ -843,9 +881,9 @@
               <tr>
                 <td class="num">04</td>
                 <td data-label="Project"><a class="index-jump" href="#proj-04">VL ProLab</a></td>
-                <td data-label="Role">Team of 3</td>
-                <td data-label="Stack">Next.js 16, React 19, Prisma, MySQL, MUI 7, Tailwind</td>
-                <td data-label="Focus">Unit creation, drag-and-drop uploads, file naming, toast system, docs</td>
+                <td data-label="Role">Team of 3 (intern)</td>
+                <td data-label="Stack">Next.js, React, Prisma, MySQL, MUI</td>
+                <td data-label="Focus">Material uploads, ZIP packaging for editors, Git workflow, docs</td>
               </tr>
               <tr>
                 <td class="num">05</td>
@@ -918,19 +956,17 @@
           <!-- 01 ThinkStack -->
           <article class="project-card" id="proj-01" data-category="ai-systems fullstack">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">01</span>
                   <span class="badge team">Team of 3</span>
                   <span class="badge">5th sem CS mini project</span>
                 </div>
-                <h3 class="project-title">ThinkStack (ScholarLens)</h3>
+                <h3 class="project-title">ThinkStack</h3>
                 <p class="project-subtitle">An offline research workspace: paper library, semantic search, LitGraph, and LaTeX writing in one desktop app</p>
+                <div class="project-links"><span>157 commits (275 with merges)</span><a href="https://github.com/get-thinkstack/ThinkStack" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://get-thinkstack.github.io/ThinkStack/" target="_blank" rel="noopener noreferrer">Site ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>ScholarLens</div>
-                <div>157 commits (275 with merges)</div>
-              </div>
+              <div class="motif" data-motif="graph" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -985,7 +1021,7 @@
           <!-- 02 QuantAnomalies -->
           <article class="project-card" id="proj-02" data-category="data-quant fullstack">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">02</span>
                   <span class="badge team">Team of 3</span>
@@ -993,11 +1029,9 @@
                 </div>
                 <h3 class="project-title">QuantAnomalies</h3>
                 <p class="project-subtitle">A quant finance dashboard covering macro lag, GARCH, forex pairs, options, SDEs, and a rule-based decision layer</p>
+                <div class="project-links"><span>incl. a 7,180-line PR</span><a href="https://github.com/Rithesh077/QuantAnomalies" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://rithesh077.github.io/QuantAnomalies/" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>stats_project_26</div>
-                <div>incl. a 7,180-line PR</div>
-              </div>
+              <div class="motif" data-motif="paths" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -1049,7 +1083,7 @@
           <!-- 03 Stride -->
           <article class="project-card" id="proj-03" data-category="fullstack">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">03</span>
                   <span class="badge solo">Solo</span>
@@ -1057,11 +1091,9 @@
                 </div>
                 <h3 class="project-title">Stride</h3>
                 <p class="project-subtitle">An offline-first planner for goals, tasks and subtasks, with a priority queue for days when starting is the hard part</p>
+                <div class="project-links"><span>Jul 2025 – Aug 2026</span><a href="https://github.com/Rithesh077/Stride" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://rithesh077.github.io/Stride/" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>personal_app</div>
-                <div>Jul 2025 – Aug 2026</div>
-              </div>
+              <div class="motif" data-motif="tree" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -1110,25 +1142,25 @@
           <!-- 04 VL ProLab -->
           <article class="project-card" id="proj-04" data-category="fullstack">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">04</span>
                   <span class="badge team">Team of 3</span>
-                  <span class="badge">Used at the university</span>
+                  <span class="badge">Internship · in production</span>
                 </div>
                 <h3 class="project-title">VL ProLab</h3>
-                <p class="project-subtitle">A production tracker for lecture videos, shared by admins, teachers and video editors</p>
+                <p class="project-subtitle">The portal CHRIST University's online education team uses to produce lecture videos, from planning to going live</p>
+                <div class="project-links"><span>160 users</span><a href="https://github.com/Rithesh077/VL_ProLab" target="_blank" rel="noopener noreferrer">Showcase ↗</a><a href="https://vl-pro.christuniversity.in/credits" target="_blank" rel="noopener noreferrer" title="Open v1.0.0 on the credits page to see my contributions">Credits (see v1.0.0) ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>LMS_nxt</div>
-                <div>61 of 195 commits</div>
-              </div>
+              <div class="motif" data-motif="pipeline" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
-              A Next.js + MySQL + Prisma portal that tracks university lecture videos through eight stages
-              (<code>Planned → Scripted → Editing → Post_Editing → ReadyForVideoPrep → Under_Review → Approved → Published</code>),
-              with HttpOnly cookie auth, bcrypt password hashing, and per-role permissions.
+              An internal workflow portal I worked on as an Internal Tools Development intern. It connects teachers
+              and teaching assistants with the video editors who turn their material into lectures, and tracks every
+              topic from planning to going live. <strong>160 people</strong> use it, including 138 teachers and 21 video
+              editors, across 4 schools and 9 degree programmes. So far it has tracked <strong>3,961 lecture topics</strong>,
+              and <strong>3,073</strong> of them are published.
             </p>
 
             <details class="project-details">
@@ -1137,18 +1169,20 @@
                 <div class="sub-block">
                   <h4 class="sub-heading">Context</h4>
                   <ul class="fact-list">
-                    <li>270+ files and 11 Prisma models (<code>School</code>, <code>Program</code>, <code>Role</code>, <code>User</code>, <code>Course</code>, <code>CourseSection</code>, <code>UnitMaterial</code>, <code>ContentItem</code>, <code>Contentscript</code>, <code>UserCourseAssignment</code>, <code>CourseSemester</code>).</li>
-                    <li>Suraj Das set up the repo and Aditya Mehta wrote most of the Prisma, API and UI work (122 commits). I worked on the teacher and editor workflows, UX polish, docs, and merging releases. After handover, Clint Augustine took over with the v1.1.1 patches.</li>
+                    <li><strong>Workflow:</strong> every topic moves through 10 stages: Planned, Draft, Scripted, Editing, Post Editing, Review, Under Review, Approved, Published, and Live.</li>
+                    <li><strong>Admin side:</strong> schools, programmes, courses, units and topics are all managed in one place, with a user directory, role-based access (teacher, editor, teaching assistant) and course assignment.</li>
+                    <li><strong>Metrics:</strong> a dashboard comparing created vs published topics over time, content status, a course efficiency matrix (volume against pending reviews), and how work is spread across programmes.</li>
+                    <li><strong>Team:</strong> three of us built it. Suraj Das set up the repo and Aditya Mehta built most of the data models, API and UI. After handover, Clint Augustine took over with the v1.1.1 patches.</li>
                   </ul>
                 </div>
                 <div class="sub-block built">
                   <h4 class="sub-heading">What I built</h4>
                   <ol class="built-list">
-                    <li><strong>Unit creation.</strong> The <code>/api/teacher/create-unit</code> endpoint (form parsing, automatic ordering, <code>UNIT--XX</code> codes), the create page, the database helper, and the first SQL schema and reference docs.</li>
-                    <li><strong>Uploads and file names.</strong> Drag-and-drop uploads with <code>react-dropzone</code> in the script and topic dialogs, one consistent download name format (<code>U{unit}V{topic} - Topic - Teacher</code>) for materials and scripts, and fixes for renaming units and topics and for editor video links.</li>
-                    <li><strong>Toasts and UI cleanup.</strong> A shared toast system with Framer Motion and MUI that replaced blocking <code>alert()</code> popups on the admin and teacher pages. Also evened out dashboard card sizes, added the metrics entry for admins, and removed unused search boxes from the navbar.</li>
-                    <li><strong>Editor and admin views.</strong> Added canonical names, display names, serial numbers and course titles to the editor dashboard, and updated the admin school/course pages and the credits page.</li>
-                    <li><strong>Cleanup and docs.</strong> Removed 35+ old debug and dump files (about 4,000 lines), wrote the six-part <code>docs/</code> folder (README, tech stack, deployment, workflow, API, features), and coordinated merges into the production branch.</li>
+                    <li><strong>Material uploads.</strong> The endpoints and screens teachers use to hand in slide decks and reference material, with drag-and-drop uploads, plus unit creation with automatic ordering and unit codes.</li>
+                    <li><strong>One ZIP per topic for editors.</strong> Editors used to download a teacher's files one at a time. I wrote a packaging step with <code>adm-zip</code> that bundles all of a topic's reference files into a single ZIP in memory, with consistent names like <code>U{unit}V{topic} - Topic - Teacher</code>.</li>
+                    <li><strong>Day-to-day UX.</strong> A shared toast system that replaced blocking <code>alert()</code> popups, extra fields on the editor dashboard (display names, course titles, serial numbers), and fixes for renaming units and topics.</li>
+                    <li><strong>Git workflow.</strong> Set up the branching rules the three of us worked by: <code>main</code> for production, <code>dev</code> for staging, and feature branches for everything else. I also coordinated merges into production.</li>
+                    <li><strong>Docs and cleanup.</strong> Wrote the API reference, deployment guide and workflow docs for a smooth handover, and removed 35+ old debug files (about 4,000 lines).</li>
                   </ol>
                 </div>
               </div>
@@ -1164,14 +1198,16 @@
               <span class="stack-tag">Framer Motion</span>
               <span class="stack-tag">Recharts</span>
               <span class="stack-tag">react-dropzone</span>
+              <span class="stack-tag">adm-zip</span>
               <span class="stack-tag">bcryptjs</span>
+              <span class="stack-tag">Railway</span>
             </div>
           </article>
 
           <!-- 05 Statistics -->
           <article class="project-card" id="proj-05" data-category="data-quant">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">05</span>
                   <span class="badge solo">Solo</span>
@@ -1179,11 +1215,9 @@
                 </div>
                 <h3 class="project-title">Statistics &amp; Econometrics</h3>
                 <p class="project-subtitle">An R Shiny dashboard, Ridge and Lasso from scratch, a UNDP HDR25 econometrics pipeline, and regression and time-series labs</p>
+                <div class="project-links"><span>May 2025 – Aug 2026</span><a href="https://github.com/Rithesh077/DS" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>statistics_projects</div>
-                <div>May 2025 – Aug 2026</div>
-              </div>
+              <div class="motif" data-motif="clt" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -1198,7 +1232,7 @@
                 <div class="sub-block">
                   <h4 class="sub-heading">What's in it</h4>
                   <ul class="fact-list">
-                    <li><strong><code>R/</code>:</strong> one Shiny dashboard plus 8 analysis scripts.</li>
+                    <li><strong>R:</strong> one Shiny dashboard plus 8 analysis scripts.</li>
                     <li><strong>Case study:</strong> a 7-step Python econometrics pipeline on the UNDP HDR25 dataset that writes PDF and HTML reports.</li>
                     <li><strong>Labs:</strong> 10 linear regression labs, 8 time-series labs, and a small Python predictor.</li>
                   </ul>
@@ -1231,7 +1265,7 @@
           <!-- 06 groundwork -->
           <article class="project-card" id="proj-06" data-category="ai-systems foundations">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">06</span>
                   <span class="badge solo">Solo</span>
@@ -1239,11 +1273,9 @@
                 </div>
                 <h3 class="project-title">groundwork</h3>
                 <p class="project-subtitle">Data structures and systems experiments in C, a browser ML benchmark, and 23 interactive CS explainers</p>
+                <div class="project-links"><span>Oct 2025 – Jul 2026</span><span>Private repo</span></div>
               </div>
-              <div class="project-source">
-                <div>dumpster</div>
-                <div>Oct 2025 – Jul 2026</div>
-              </div>
+              <div class="motif" data-motif="bits" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -1289,7 +1321,7 @@
           <!-- 07 Java -->
           <article class="project-card" id="proj-07" data-category="foundations">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">07</span>
                   <span class="badge solo">Solo</span>
@@ -1297,11 +1329,9 @@
                 </div>
                 <h3 class="project-title">Java CLI Record Manager</h3>
                 <p class="project-subtitle">A command-line record manager in plain Java with passwords, text stats, and its own CSV parser</p>
+                <div class="project-links"><span>Aug – Sep 2025</span><a href="https://github.com/Rithesh077/java_academics" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>Data_Manager</div>
-                <div>Aug – Sep 2025</div>
-              </div>
+              <div class="motif" data-motif="terminal" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -1341,7 +1371,7 @@
           <!-- 08 ETL -->
           <article class="project-card" id="proj-08" data-category="data-quant foundations">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">08</span>
                   <span class="badge solo">Solo</span>
@@ -1349,11 +1379,9 @@
                 </div>
                 <h3 class="project-title">GitHub Trending ETL</h3>
                 <p class="project-subtitle">Pulls repositories from the GitHub Search API into a DataFrame and saves them to SQLite</p>
+                <div class="project-links"><span>Jul – Sep 2025</span><a href="https://github.com/Rithesh077/DE" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>DataEngineeringProjects</div>
-                <div>Jul – Sep 2025</div>
-              </div>
+              <div class="motif" data-motif="etl" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -1394,7 +1422,7 @@
           <!-- 09 Job market -->
           <article class="project-card" id="proj-09" data-category="data-quant">
             <div class="project-top">
-              <div>
+              <div class="project-head">
                 <div class="project-tags">
                   <span class="project-num">09</span>
                   <span class="badge solo">Solo</span>
@@ -1402,11 +1430,9 @@
                 </div>
                 <h3 class="project-title">UX/UI Job Market Analysis</h3>
                 <p class="project-subtitle">Cleaning a 1.62 GB Kaggle dataset and presenting it in a Power BI dashboard</p>
+                <div class="project-links"><span>Aug – Oct 2025</span><a href="https://github.com/Rithesh077/DA" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://live-data-analytics-app.netlify.app/" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
               </div>
-              <div class="project-source">
-                <div>Live-Data-Analytics-App</div>
-                <div>Aug – Oct 2025</div>
-              </div>
+              <div class="motif" data-motif="bars" aria-hidden="true"></div>
             </div>
 
             <p class="project-overview">
@@ -1587,6 +1613,399 @@
       });
 
       searchInput.addEventListener("input", applyFilters);
+    })();
+  </script>
+  <script>
+    /* Project motifs: one small canvas animation per project card.
+       Each one reflects what the project does. They only run while visible,
+       and with reduced motion each shows a single still frame instead. */
+    (function () {
+      var css = getComputedStyle(document.documentElement);
+      function v(name) { return css.getPropertyValue(name).trim(); }
+      var C = { accent: v("--accent"), warm: v("--warm"), text: v("--text-soft"), muted: v("--muted"), line: "rgba(255,255,255,0.09)" };
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var DPR = Math.min(window.devicePixelRatio || 1, 2);
+      var MONO = '400 10px "DM Mono", ui-monospace, monospace';
+      var MONO_S = '400 9px "DM Mono", ui-monospace, monospace';
+
+      function rgba(hex, a) {
+        var n = parseInt(hex.slice(1), 16);
+        return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+      }
+      function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+      function ease(x) { x = clamp01(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+      function rng(seed) { seed = seed >>> 0; return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+      function gauss(r) { var u = r() || 1e-9, w = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * w); }
+      function roundRect(ctx, x, y, w, h, r) {
+        r = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      var DRAW = {
+        /* ThinkStack: a citation graph (LitGraph) growing out from one paper */
+        graph: function (ctx, w, h, t) {
+          var N = [[.5, .5], [.17, .28], [.3, .78], [.74, .2], [.86, .6], [.62, .84], [.1, .6], [.4, .16]];
+          var E = [[0, 1], [0, 3], [0, 4], [0, 2], [3, 4], [1, 6], [2, 5], [0, 7], [4, 5], [7, 3]];
+          var c = (t % 9) / 9, fade = 1 - clamp01((c - .88) / .1);
+          var P = N.map(function (n, i) { return [n[0] * w + Math.sin(t * .7 + i * 1.7) * 3, n[1] * h + Math.cos(t * .6 + i * 2.3) * 3]; });
+          var seen = N.map(function () { return 0; });
+          ctx.lineWidth = 1;
+          E.forEach(function (e, k) {
+            var p = ease((c - .04 - k * .06) / .1);
+            if (p <= 0) return;
+            var a = P[e[0]], b = P[e[1]];
+            ctx.strokeStyle = rgba(C.accent, .35 * fade);
+            ctx.beginPath();
+            ctx.moveTo(a[0], a[1]);
+            ctx.lineTo(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p);
+            ctx.stroke();
+            seen[e[1]] = Math.max(seen[e[1]], clamp01((p - .8) / .2));
+          });
+          var rp = clamp01(c / .25);
+          if (rp < 1) {
+            ctx.strokeStyle = rgba(C.accent, .35 * (1 - rp));
+            ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 6 + rp * 40, 0, 7); ctx.stroke();
+          }
+          P.forEach(function (q, i) {
+            var a = i === 0 ? 1 : seen[i] * fade;
+            if (a <= 0) return;
+            ctx.fillStyle = i === 0 ? C.accent : rgba(C.text, .75 * a);
+            ctx.beginPath(); ctx.arc(q[0], q[1], i === 0 ? 4.5 + Math.sin(t * 2) * .8 : 3, 0, 7); ctx.fill();
+          });
+        },
+
+        /* QuantAnomalies: Monte Carlo price paths (GBM) fanning out, with their mean */
+        paths: function (ctx, w, h, t, st) {
+          var cyc = Math.floor(t / 6), c = (t % 6) / 6;
+          if (st.cyc !== cyc) {
+            st.cyc = cyc;
+            var r = rng(cyc * 7919 + 17), n = 22, steps = 48, dt = 1 / steps, mu = .08, sg = .38, lo = 1, hi = 1;
+            st.P = [];
+            for (var i = 0; i < n; i++) {
+              var s = 1, path = [1];
+              for (var j = 0; j < steps; j++) {
+                s *= Math.exp((mu - sg * sg / 2) * dt + sg * Math.sqrt(dt) * gauss(r));
+                path.push(s); lo = Math.min(lo, s); hi = Math.max(hi, s);
+              }
+              st.P.push(path);
+            }
+            st.mean = [];
+            for (var k = 0; k <= steps; k++) {
+              var m = 0;
+              st.P.forEach(function (p) { m += p[k]; });
+              st.mean.push(m / n);
+            }
+            st.lo = lo; st.hi = hi; st.steps = steps;
+          }
+          var pad = 10, rev = ease(c / .6) * st.steps, fade = 1 - clamp01((c - .9) / .1);
+          function X(j) { return pad + j / st.steps * (w - 2 * pad); }
+          function Y(val) { return h - pad - (val - st.lo) / (st.hi - st.lo) * (h - 2 * pad); }
+          function line(p, col, lw) {
+            ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+            var k = Math.floor(rev);
+            for (var j = 0; j <= k; j++) { if (j) ctx.lineTo(X(j), Y(p[j])); else ctx.moveTo(X(j), Y(p[j])); }
+            if (k < st.steps) { var f = rev - k; ctx.lineTo(X(k + f), Y(p[k] + (p[k + 1] - p[k]) * f)); }
+            ctx.stroke();
+          }
+          st.P.forEach(function (p) { line(p, rgba(C.text, .16 * fade), 1); });
+          line(st.mean, rgba(C.accent, .9 * fade), 1.6);
+          ctx.lineWidth = 1;
+        },
+
+        /* Stride: subtasks tick off and completion cascades up to the task and goal (the SQLite triggers) */
+        tree: function (ctx, w, h, t) {
+          var c = t % 7.5, out = c > 6.8 ? 1 - clamp01((c - 6.8) / .5) : 1;
+          var G = { x: w / 2, y: 20, s: 16, at: 4.1, col: C.warm };
+          var T = [{ x: w * .3, y: h * .52, s: 13, at: 1.95 }, { x: w * .7, y: h * .52, s: 13, at: 3.75 }];
+          var S = [{ x: w * .17, p: 0, at: .8 }, { x: w * .42, p: 0, at: 1.7 }, { x: w * .58, p: 1, at: 2.6 }, { x: w * .83, p: 1, at: 3.5 }];
+          S.forEach(function (s) { s.y = h - 20; s.s = 11; });
+          function link(a, b) {
+            var mid = (a.y + b.y) / 2;
+            ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath();
+            ctx.moveTo(a.x, a.y + a.s / 2); ctx.lineTo(a.x, mid); ctx.lineTo(b.x, mid); ctx.lineTo(b.x, b.y - b.s / 2);
+            ctx.stroke();
+          }
+          T.forEach(function (tk) { link(G, tk); });
+          S.forEach(function (s) { link(T[s.p], s); });
+          function box(n) {
+            var col = n.col || C.accent, on = c >= n.at, p = on ? ease((c - n.at) / .3) : 0, a = on ? out : 0;
+            roundRect(ctx, n.x - n.s / 2, n.y - n.s / 2, n.s, n.s, 3);
+            ctx.fillStyle = "#1a1e23"; ctx.fill();
+            if (a > 0) { ctx.fillStyle = rgba(col, .16 * a); ctx.fill(); }
+            ctx.strokeStyle = a > 0 ? rgba(col, .4 + .5 * a) : rgba(C.muted, .6); ctx.stroke();
+            if (a > 0) {
+              var s = n.s, A = [n.x - .26 * s, n.y + .02 * s], B = [n.x - .06 * s, n.y + .22 * s], D = [n.x + .28 * s, n.y - .2 * s];
+              var p1 = clamp01(p / .4), p2 = clamp01((p - .4) / .6);
+              ctx.strokeStyle = rgba(col, a); ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.beginPath();
+              ctx.moveTo(A[0], A[1]); ctx.lineTo(A[0] + (B[0] - A[0]) * p1, A[1] + (B[1] - A[1]) * p1);
+              if (p2 > 0) ctx.lineTo(B[0] + (D[0] - B[0]) * p2, B[1] + (D[1] - B[1]) * p2);
+              ctx.stroke(); ctx.lineWidth = 1; ctx.lineCap = "butt";
+              var k = (c - n.at) / .6;
+              if (k < 1) { ctx.strokeStyle = rgba(col, .45 * (1 - k)); ctx.beginPath(); ctx.arc(n.x, n.y, n.s / 2 + k * 12, 0, 7); ctx.stroke(); }
+            }
+          }
+          S.forEach(box); T.forEach(box); box(G);
+        },
+
+        /* VL ProLab: lecture videos moving through the 10 production stages to "live" */
+        pipeline: function (ctx, w, h, t) {
+          var pad = 14, y = h * .42, n = 10, gap = (w - 2 * pad) / (n - 1), sp = 1.5, every = .95;
+          ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
+          for (var i = 0; i < n; i++) {
+            ctx.fillStyle = i === n - 1 ? C.accent : rgba(C.muted, .7);
+            ctx.beginPath(); ctx.arc(pad + i * gap, y, i === n - 1 ? 3.5 : 2.2, 0, 7); ctx.fill();
+          }
+          var kMax = Math.floor(t / every);
+          for (var k = Math.max(0, kMax - 12); k <= kMax; k++) {
+            var u = (t - k * every) * sp;
+            if (u < 0 || u >= n - 1 + .6) continue;
+            var stg = Math.floor(u), pos = Math.min(n - 1, stg + ease(Math.min(1, (u - stg) * 2.2)));
+            var x = pad + pos * gap, a = u > n - 1 ? 1 - (u - (n - 1)) / .6 : clamp01(u * 3);
+            roundRect(ctx, x - 6, y - 15, 12, 9, 2);
+            ctx.fillStyle = rgba(C.accent, .18 * a); ctx.fill();
+            ctx.strokeStyle = rgba(C.accent, .8 * a); ctx.stroke();
+            ctx.fillStyle = rgba(C.accent, .9 * a);
+            ctx.beginPath(); ctx.moveTo(x - 1.5, y - 13); ctx.lineTo(x + 2.5, y - 10.5); ctx.lineTo(x - 1.5, y - 8); ctx.fill();
+          }
+          var completed = t < (n - 1) / sp ? 0 : Math.floor((t - (n - 1) / sp) / every) + 1;
+          ctx.font = MONO_S; ctx.textAlign = "left"; ctx.fillStyle = C.muted;
+          ctx.fillText("planned", pad - 4, y + 18);
+          ctx.textAlign = "right"; ctx.fillStyle = C.accent; ctx.fillText("live", w - pad + 4, y + 18);
+          ctx.textAlign = "left"; ctx.fillStyle = C.muted; ctx.font = MONO;
+          ctx.fillText((3040 + completed % 34).toLocaleString("en-US") + " published", pad - 4, h - 10);
+        },
+
+        /* Statistics: sample means drop into a histogram and the normal curve appears (CLT) */
+        clt: function (ctx, w, h, t, st) {
+          var B = 15, N = 160, pad = 10, base = h - 12, bw = (w - 2 * pad) / B, sd = Math.sqrt(1 / 48);
+          function expected(x) { return N / B * Math.exp(-Math.pow(x - .5, 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI)); }
+          var maxC = expected(.5) * 1.18;
+          function H(cnt) { return Math.min(cnt / maxC, 1.05) * (base - 14); }
+          if (!st.init || st.reset) {
+            st.counts = []; for (var z = 0; z < B; z++) st.counts.push(0);
+            st.drops = []; st.n = 0; st.doneAt = null; st.acc = 0; st.init = true; st.reset = false;
+            st.r = rng(Math.floor(Math.random() * 1e9));
+          }
+          if (st.still) {
+            for (var q = 0; q < B; q++) st.counts[q] = Math.round(expected((q + .5) / B));
+            st.n = N; st.drops = []; st.doneAt = t - 2;
+          }
+          var dt = st.dt || 0;
+          if (st.n < N) {
+            st.acc += dt * 32;
+            while (st.acc >= 1 && st.n < N) {
+              st.acc -= 1;
+              var m = (st.r() + st.r() + st.r() + st.r()) / 4;
+              st.drops.push({ b: Math.min(B - 1, Math.floor(m * B)), y: 4, v: 0 });
+              st.n++;
+            }
+          }
+          st.drops = st.drops.filter(function (d) {
+            d.v += 260 * dt; d.y += d.v * dt;
+            if (d.y >= base - H(st.counts[d.b])) { st.counts[d.b]++; return false; }
+            return true;
+          });
+          if (st.n >= N && !st.drops.length && st.doneAt === null) st.doneAt = t;
+          var k = st.doneAt === null ? -1 : t - st.doneAt;
+          var ga = st.still || k < 3 ? 1 : 1 - clamp01((k - 3) / .6);
+          for (var i = 0; i < B; i++) {
+            var bh = H(st.counts[i]);
+            ctx.fillStyle = rgba(C.accent, .28 * ga); ctx.fillRect(pad + i * bw + 1, base - bh, bw - 2, bh);
+          }
+          ctx.fillStyle = rgba(C.accent, .9);
+          st.drops.forEach(function (d) { ctx.beginPath(); ctx.arc(pad + (d.b + .5) * bw, d.y, 1.8, 0, 7); ctx.fill(); });
+          ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(pad, base + .5); ctx.lineTo(w - pad, base + .5); ctx.stroke();
+          if (k >= 0) {
+            var a = st.still ? 1 : clamp01(k) * ga;
+            ctx.strokeStyle = rgba(C.warm, .85 * a); ctx.lineWidth = 1.5; ctx.beginPath();
+            for (var x = 0; x <= 60; x++) {
+              var u = x / 60, px = pad + u * (w - 2 * pad), py = base - H(expected(u));
+              if (x) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+            }
+            ctx.stroke(); ctx.lineWidth = 1;
+            if (!st.still && k > 3.8) st.reset = true;
+          }
+        },
+
+        /* groundwork: bytes flipping bit by bit as "groundwork" is typed out (text, hex, decimal, binary) */
+        bits: function (ctx, w, h, t) {
+          var word = "groundwork", per = 1.2, i = Math.floor(t / per) % word.length, loc = (t % per) / per;
+          var cur = word.charCodeAt(i), prev = word.charCodeAt((i + word.length - 1) % word.length);
+          var pad = 12, cw = (w - 2 * pad) / 8, ch = Math.min(26, cw * 1.1), mid = h * .45;
+          ctx.font = MONO; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          for (var j = 0; j < 8; j++) {
+            var bit = 7 - j, ob = (prev >> bit) & 1, nb = (cur >> bit) & 1;
+            var p = ob === nb ? 1 : clamp01((loc - j * .035) / .2), val = p < .5 ? ob : nb;
+            var sy = ob === nb ? 1 : Math.abs(Math.cos(p * Math.PI));
+            var x = pad + j * cw + 2, bw = cw - 4;
+            ctx.save(); ctx.translate(0, mid); ctx.scale(1, Math.max(.06, sy));
+            roundRect(ctx, x, -ch / 2, bw, ch, 3);
+            ctx.fillStyle = val ? rgba(C.accent, .18) : "rgba(255,255,255,0.02)"; ctx.fill();
+            ctx.strokeStyle = val ? rgba(C.accent, .6) : C.line; ctx.stroke();
+            ctx.fillStyle = val ? C.accent : C.muted; ctx.fillText(String(val), x + bw / 2, 0);
+            ctx.restore();
+          }
+          ctx.textAlign = "left";
+          var typed = word.slice(0, i + 1);
+          ctx.fillStyle = C.text; ctx.fillText(typed, pad, 14);
+          if (Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = C.accent; ctx.fillRect(pad + ctx.measureText(typed).width + 2, 9, 5, 10); }
+          var hex = "0x" + ("0" + cur.toString(16).toUpperCase()).slice(-2);
+          ctx.fillStyle = C.muted; ctx.fillText(hex + "  " + cur + "  '" + word[i] + "'", pad, h - 14);
+          ctx.textBaseline = "alphabetic";
+        },
+
+        /* Java CLI: a short session with the record manager */
+        terminal: function (ctx, w, h, t) {
+          var L = [["$ ", "java RecordApplication", 0], ["", "1 Add  2 View  5 Analyze", 1], ["> ", "1", 0], ["", "id 42 saved to records.csv", 2],
+                   ["> ", "5", 0], ["", "words 12  vowels 19", 1], ["> ", "7", 0], ["", "bye", 1]];
+          var tl = [], at = .4;
+          L.forEach(function (l) { var d = l[2] === 0 ? l[1].length * .07 : 0; tl.push({ s: at, e: at + d }); at += d + (l[2] === 0 ? .45 : .35); });
+          var c = t % (at + 1.6), lh = 13, pad = 10, maxL = Math.floor((h - pad) / lh);
+          var vis = [];
+          L.forEach(function (l, i) { if (c >= tl[i].s) vis.push(i); });
+          var last = vis[vis.length - 1];
+          ctx.font = MONO; ctx.textBaseline = "top"; ctx.textAlign = "left";
+          vis.slice(Math.max(0, vis.length - maxL)).forEach(function (i, row) {
+            var l = L[i], y = pad - 2 + row * lh, x = pad, txt = l[1];
+            if (l[2] === 0) txt = txt.slice(0, Math.floor(clamp01((c - tl[i].s) / Math.max(.01, tl[i].e - tl[i].s)) * txt.length));
+            if (l[2] === 2) txt = "✓ " + txt;
+            if (l[0]) { ctx.fillStyle = C.accent; ctx.fillText(l[0], x, y); x += ctx.measureText(l[0]).width; }
+            ctx.fillStyle = l[2] === 2 ? C.accent : l[2] === 1 ? C.muted : C.text;
+            ctx.fillText(txt, x, y); x += ctx.measureText(txt).width;
+            if (i === last && Math.floor(t * 2.2) % 2 === 0) { ctx.fillStyle = rgba(C.accent, .8); ctx.fillRect(x + 2, y, 5, 10); }
+          });
+          ctx.textBaseline = "alphabetic";
+        },
+
+        /* GitHub ETL: JSON records become rows and load into SQLite; duplicates get ignored */
+        etl: function (ctx, w, h, t) {
+          var y = h * .45, x0 = 22, x1 = w / 2, x2 = w - 26, every = .4, dur = 2.6, cw = 20, chh = 24, top = y - chh / 2;
+          ctx.font = MONO; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = C.muted; ctx.fillText("{ }", x0, y);
+          ctx.strokeStyle = rgba(C.muted, .6); ctx.lineWidth = 1;
+          ctx.strokeRect(x1 - 11, y - 8, 22, 16);
+          ctx.beginPath();
+          ctx.moveTo(x1 - 11, y - 2.7); ctx.lineTo(x1 + 11, y - 2.7);
+          ctx.moveTo(x1 - 11, y + 2.7); ctx.lineTo(x1 + 11, y + 2.7);
+          ctx.moveTo(x1 - 3, y - 8); ctx.lineTo(x1 - 3, y + 8);
+          ctx.stroke();
+          var n = t < dur ? 0 : Math.floor((t - dur) / every) + 1, loaded = n - Math.floor((n + 1) / 5), lvl = (loaded % 24) / 24;
+          ctx.fillStyle = rgba(C.accent, .25); ctx.fillRect(x2 - cw / 2, top + chh * (1 - lvl), cw, chh * lvl);
+          ctx.strokeStyle = rgba(C.muted, .7);
+          ctx.beginPath(); ctx.ellipse(x2, top, cw / 2, 3.5, 0, 0, 7); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x2 - cw / 2, top); ctx.lineTo(x2 - cw / 2, top + chh);
+          ctx.ellipse(x2, top + chh, cw / 2, 3.5, 0, Math.PI, 0, true); ctx.lineTo(x2 + cw / 2, top); ctx.stroke();
+          var kMax = Math.floor(t / every);
+          for (var k = Math.max(0, kMax - 8); k <= kMax; k++) {
+            var u = (t - k * every) / dur;
+            if (u < 0 || u > 1) continue;
+            var x = x0 + 14 + (x2 - cw / 2 - 6 - x0 - 14) * u, yy = y + Math.sin(u * Math.PI * 2 + k) * 4 * (1 - u), a = clamp01(u * 6);
+            if (k % 5 === 3 && u > .85) { var q = (u - .85) / .15; a *= 1 - q; yy -= q * 10; ctx.fillStyle = rgba(C.warm, .9 * a); }
+            else ctx.fillStyle = rgba(C.accent, .85 * a);
+            if (x < x1) { ctx.beginPath(); ctx.arc(x, yy, 2.2, 0, 7); ctx.fill(); }
+            else ctx.fillRect(x - 2.5, yy - 1.5, 5, 3);
+          }
+          ctx.font = MONO_S; ctx.fillStyle = C.muted;
+          ctx.fillText("extract", x0 + 2, h - 14); ctx.fillText("transform", x1, h - 14); ctx.fillText("load", x2, h - 14);
+          ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+        },
+
+        /* Job market BI: dashboard bars re-settling as if a filter changed */
+        bars: function (ctx, w, h, t) {
+          var n = 7, per = 3.2, cyc = Math.floor(t / per), loc = t % per;
+          function vals(c) { var r = rng(c * 131 + 7), out = []; for (var i = 0; i < n; i++) out.push(Math.min(1, .2 + .5 * i / (n - 1) + r() * .3)); return out; }
+          var A = cyc > 0 ? vals(cyc - 1) : [0, 0, 0, 0, 0, 0, 0], B = vals(cyc), p = ease(loc / .9);
+          var pad = 12, base = h - 14, topY = 22, bw = (w - 2 * pad) / n;
+          var cur = B.map(function (b, i) { return A[i] + (b - A[i]) * p; }), mi = 0;
+          cur.forEach(function (val, i) { if (val > cur[mi]) mi = i; });
+          cur.forEach(function (val, i) {
+            var bh = val * (base - topY);
+            if (bh < 1) return;
+            roundRect(ctx, pad + i * bw + 3, base - bh, bw - 6, bh, 2);
+            ctx.fillStyle = i === mi ? rgba(C.warm, .75) : rgba(C.accent, .35); ctx.fill();
+          });
+          ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(pad, base + .5); ctx.lineTo(w - pad, base + .5); ctx.stroke();
+          ctx.font = MONO_S; ctx.textAlign = "left"; ctx.fillStyle = C.muted; ctx.fillText("salary by experience", pad, 13);
+        }
+      };
+
+      var STILL_AT = { graph: 7, paths: 4.5, tree: 5, pipeline: 12, clt: 1, bits: 5.5, terminal: 5.6, etl: 8, bars: 2.5 };
+
+      var items = [];
+      document.querySelectorAll(".motif").forEach(function (el) {
+        var kind = el.getAttribute("data-motif"), draw = DRAW[kind];
+        if (!draw) return;
+        var canvas = document.createElement("canvas");
+        el.appendChild(canvas);
+        items.push({ el: el, kind: kind, canvas: canvas, ctx: canvas.getContext("2d"), draw: draw, st: { still: reduce }, time: 0, visible: false, w: 0, h: 0 });
+      });
+
+      function render(it, t) {
+        var w = it.el.clientWidth, h = it.el.clientHeight;
+        if (!w || !h) return;
+        if (w !== it.w || h !== it.h) {
+          it.w = w; it.h = h;
+          it.canvas.width = Math.round(w * DPR); it.canvas.height = Math.round(h * DPR);
+        }
+        it.ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        it.ctx.clearRect(0, 0, w, h);
+        it.draw(it.ctx, w, h, t, it.st);
+      }
+
+      if (reduce) {
+        var drawStill = function () { items.forEach(function (it) { render(it, STILL_AT[it.kind]); }); };
+        drawStill();
+        window.addEventListener("resize", drawStill);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawStill);
+        document.querySelectorAll(".filter-pill").forEach(function (b) { b.addEventListener("click", drawStill); });
+        document.getElementById("project-search").addEventListener("input", drawStill);
+        return;
+      }
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            items.forEach(function (it) { if (it.el === e.target) it.visible = e.isIntersecting; });
+          });
+        }, { rootMargin: "60px" });
+        items.forEach(function (it) { io.observe(it.el); });
+      } else {
+        items.forEach(function (it) { it.visible = true; });
+      }
+
+      var last = null;
+      function frame(now) {
+        var dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05);
+        last = now;
+        items.forEach(function (it) {
+          if (!it.visible) return;
+          it.time += dt; it.st.dt = dt;
+          render(it, it.time);
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    /* Fade cards in as they scroll into view */
+    (function () {
+      var cards = document.querySelectorAll(".project-card");
+      if (!("IntersectionObserver" in window)) {
+        cards.forEach(function (c) { c.classList.add("in-view"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -40px 0px" });
+      cards.forEach(function (c) { io.observe(c); });
     })();
   </script>
 </body>
